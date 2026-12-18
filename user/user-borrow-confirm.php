@@ -55,6 +55,7 @@ function saveBorrowedBooks($pdo, $userId, $books, $dueDate)
     <title>Borrow Book Confirmation</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/user-borrow-confirm.css">
+    <link rel="stylesheet" href="../assets/css/workflow-theme.css?v=1">
 </head>
 
 <body>

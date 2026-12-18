@@ -64,6 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Add Book</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/add-book.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="../assets/css/workflow-theme.css?v=1">
 </head>
 <body>
     <div class="container">

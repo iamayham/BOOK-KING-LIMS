@@ -113,6 +113,7 @@ $description = trim((string) ($book['description'] ?? ''));
             .book-meta h1 { font-size: 24px; }
         }
     </style>
+    <link rel="stylesheet" href="../assets/css/workflow-theme.css?v=1">
 </head>
 <body>
     <div class="container">

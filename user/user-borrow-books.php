@@ -73,6 +73,7 @@ $userFullName = $_SESSION['first_name'] . ' ' . $_SESSION['last_name'];
     <link rel="stylesheet" href="../assets/css/user-borrow-books.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="../assets/css/user-borrow-books-2.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="../assets/css/user-shell-mobile.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="../assets/css/workflow-theme.css?v=1">
 </head>
 
 <body class="user-app user-borrow-page">

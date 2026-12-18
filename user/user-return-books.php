@@ -30,6 +30,7 @@ $userFullName = $_SESSION['first_name'] . ' ' . $_SESSION['last_name'];
     <link rel="stylesheet" href="../assets/css/return-modal.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="../assets/css/user-return-books-2.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="../assets/css/user-shell-mobile.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="../assets/css/workflow-theme.css?v=1">
 </head>
 
 <body class="user-app user-return-page">

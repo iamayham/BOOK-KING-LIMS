@@ -171,7 +171,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 . '<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">'
                                 . '<meta http-equiv="refresh" content="0;url=' . $href . '">'
                                 . '<script>location.replace(' . json_encode($loc, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES) . ');</script>'
-                                . '</head><body style="font-family:sans-serif;text-align:center;margin-top:3rem">'
+                                . '    <link rel="stylesheet" href="../assets/css/workflow-theme.css?v=1">
+</head><body style="font-family:sans-serif;text-align:center;margin-top:3rem">'
                                 . '<p>Continuing to verification…</p><p><a href="' . $href . '">Continue</a></p></body></html>';
                             exit();
                         } else {
