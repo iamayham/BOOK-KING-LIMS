@@ -153,55 +153,90 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <?php $SITE_ICON_BASE = '../'; require dirname(__DIR__) . '/includes/site_head_icons.php'; require dirname(__DIR__) . '/includes/dashboard_icons.php'; ?>
-    <title>Staff sign in · Bookking</title>
-    <link rel="stylesheet" href="../assets/css/dashboard-workspace.css?v=1">
-</head>
-<body class="desk-body bk-auth">
-<main class="bk-auth-frame">
-    <a href="../index.php" class="desk-brand"><?= bk_dashboard_icon('mark') ?><span>Bookking</span></a>
-    <div class="bk-auth-main">
-        <section class="bk-auth-form" aria-labelledby="auth-title">
-            <p class="desk-eyebrow">Staff access</p>
-            <h1 id="auth-title">Staff sign in</h1>
-            <p>Manage the catalog, branches, members, and loans.</p>
-            <?php if (!empty($error)): ?><p class="bk-auth-message bk-auth-error" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>
-            <form method="post" action="admin-login.php">
-                <label for="username">Username</label>
-                <input type="text" name="username" id="username" autocomplete="username" required>
-                <label for="password">Password</label>
-                <div class="bk-auth-password">
-                    <input type="password" name="password" id="password" autocomplete="current-password" required>
-                    <button id="password-visibility" type="button" aria-controls="password" aria-pressed="false">Show</button>
+    <?php $SITE_ICON_BASE = '../'; require dirname(__DIR__) . '/includes/site_head_icons.php'; ?>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/admin-login.css">
+    </head>
+
+<body>
+    <div class="split-container">
+        <div class="login-side">
+            <div class="login-container">
+                <div class="login-logo">
+                    <img src="../images/logo2.png" alt="Book King Logo">
                 </div>
-                <button class="desk-primary" type="submit">Sign in</button>
-            </form>
-            <a class="bk-auth-switch" href="../index.php">Member sign in</a>
-            <?php if (($_SESSION['admin_logged_in'] ?? false) === true): ?>
-                <div class="bk-auth-links"><a href="admin-dashboard.php">Dashboard</a><a href="admin-manage.php">Manage administrators</a></div>
-            <?php endif; ?>
-        </section>
-        <aside class="bk-auth-aside" aria-label="About Bookking">
-            <div class="bk-auth-art" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-            <p>CATALOG · LOANS · RETURNS</p>
-            <p>Everything for the library, in one place.</p>
-        </aside>
+                <h1 class="welcome-text">Welcome Back!</h1>
+                <p class="login-subtitle">Sign in to access your admin dashboard</p>
+
+                <?php if (!empty($error)): ?>
+                    <div class="error-message">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <?php echo htmlspecialchars($error); ?>
+                    </div>
+                <?php endif; ?>
+
+                <form method="POST" action="">
+                    <div class="input-container">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" name="username" class="input-field" placeholder="Enter your username" required autocomplete="off">
+                    </div>
+                    <div class="input-container">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" name="password" id="password" class="input-field" placeholder="Enter your password" required>
+                        <i class="fas fa-eye-slash toggle-password" onclick="togglePassword()"></i>
+                    </div>
+                    <button type="submit" class="signin-btn">
+                        <span class="signin-btn-text">Sign In</span>
+                    </button>
+                </form>
+
+            </div>
+        </div>
+
+        <div class="brand-side">
+            <div class="brand-content">
+                <img src="../images/logo2.png" alt="Logo" class="brand-logo">
+                <p class="brand-description">
+                    Welcome to the Library Management System. Manage users, books, and resources efficiently.
+                    <?php if (isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in'] === true): ?>
+                    <div class="admin-actions" style="margin-top: 20px;">
+                        <a href="admin-manage.php" style="color: white; text-decoration: none; display: inline-block; padding: 10px 20px; background: rgba(255,255,255,0.2); border-radius: 8px; margin: 5px;">
+                            <i class="fas fa-users-cog"></i> Manage Administrators
+                        </a>
+                        <a href="admin-dashboard.php" style="color: white; text-decoration: none; display: inline-block; padding: 10px 20px; background: rgba(255,255,255,0.2); border-radius: 8px; margin: 5px;">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </div>
+                    <?php endif; ?>
+                </p>
+            </div>
+        </div>
     </div>
-</main>
-<script>
-const passwordVisibility = document.getElementById('password-visibility');
-passwordVisibility.addEventListener('click', () => {
-    const field = document.getElementById('password');
-    const shown = field.type === 'password';
-    field.type = shown ? 'text' : 'password';
-    passwordVisibility.setAttribute('aria-pressed', String(shown));
-    passwordVisibility.textContent = shown ? 'Hide' : 'Show';
-});
-</script>
+
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const icon = document.querySelector('.toggle-password');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            }
+        }
+    </script>
 </body>
+
 </html>

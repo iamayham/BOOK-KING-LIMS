@@ -1,34 +1,46 @@
-# Bookking
+# 📚 Library Information Management System
 
-Bookking is a PHP and MySQL library management system. Members can discover books and manage their loans; library staff can see what is due next and manage the catalog, borrowers, members, and branches.
+Book King is a library information management system for browsing books, tracking loans, and managing catalog and branch operations.
 
-![Bookking desktop staff dashboard with synthetic sample records](docs/images/bookking-desktop.webp)
+![Book King member dashboard on desktop](docs/images/bookking-desktop.webp)
 
-*Desktop screenshot of the application running with fictional sample records.*
+*Desktop screenshot of the running member dashboard with fictional sample records.*
 
-## Features
+## 🚀 Features
 
-- **Staff workspace:** catalog and member totals, active and overdue loans, upcoming due dates, and branch navigation.
-- **Member workspace:** current loans, return history, recommended books, and account settings.
-- **Catalog and circulation:** search books, manage availability, borrow and return books, and track loan due dates.
-- **Library administration:** manage books, branches, users, and administrators.
-- **Responsive layout:** compact navigation and keyboard-accessible controls on phone and desktop.
+### 👤 User Features
+- **Sign Up / Sign In**: Create and manage your account.
+- **Borrow Books**: Borrow available books from the catalog. Each book can be borrowed for up to **7 days**.
+- **Return Books**: Ensure timely returns to avoid penalties or issues.
+- **Profile Management**: Update your profile and change your profile picture.
 
-## Stack
+### 🛠️ Admin Features
+- **Manage Users**: View, update, and remove user accounts.
+- **Manage Books**: Add, update, or remove books from the catalog.
+- **Manage Branches**: Maintain multiple library branches within the system.
+- **Manage Admins**: Add or remove other administrators.
+- **View Catalog**: Access and review the complete list of books.
+- **Manage Borrowers**: Track which users have borrowed which books and enforce return policies.
 
-PHP · MySQL · HTML · CSS · JavaScript
+## 🏗️ Tech Stack
 
-## Run locally
+- **PHP**
+- **HTML, CSS, Javascript**
+- **MySQL**
 
-1. Install PHP with the PDO MySQL extension, and start MySQL or MariaDB.
-2. Create a fresh development database named `lims`. Review `SQL/lims.sql` before importing it; never import a demo dump into an existing library's database. Do not use bundled historical sample accounts for a deployment.
-3. Set the `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER`, and `MYSQLPASSWORD` environment variables for your development database. See [`.env.example`](.env.example) for server and optional mail settings; export variables to the PHP process.
-4. From the repo root, run:
+## 📦 Installation
+
+1. Clone the repository:
 
    ```bash
-   php -d "auto_prepend_file=$(pwd)/helpers/request_guard.php" -S 127.0.0.1:8000
+   git clone https://github.com/iamayham/BOOK-KING-LIMS.git
    ```
 
-5. Open `http://127.0.0.1:8000` for member access or `/admin/admin-login.php` for staff access. Email verification and password reset require a configured mail provider.
+2. Configure a local MySQL or MariaDB database using [the environment variable examples](.env.example). Review the contents of `SQL/lims.sql` before importing into a clean test database; do not seed a production database with historical sample accounts.
+3. Run `php -S 127.0.0.1:8000` from the checkout and open the local address. Configure mail before testing email verification or password reset.
 
-Never publish a development database, session files, or live credentials.
+## 📝 License
+This project is licensed under the MIT License.
+
+## 🤝 Contributing
+Contributions are welcome! Please fork the repository and submit a pull request for any changes.

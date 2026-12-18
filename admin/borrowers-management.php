@@ -54,7 +54,6 @@ try {
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/book-management.css">
     <link rel="stylesheet" href="../assets/css/borrowers-management-2.css">
-    <link rel="stylesheet" href="../assets/css/workflow-theme.css?v=1">
 </head>
 
 <body>

@@ -134,7 +134,6 @@ try {
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/admin-dashboard.css">
     <link rel="stylesheet" href="../assets/css/admin-profile.css">
-    <link rel="stylesheet" href="../assets/css/workflow-theme.css?v=1">
 </head>
 <body>
     <div class="sidebar">

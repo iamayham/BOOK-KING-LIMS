@@ -143,7 +143,6 @@ $admins = $pdo->query("SELECT * FROM admin ORDER BY username")->fetchAll();
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../assets/css/admin-manage.css">
-    <link rel="stylesheet" href="../assets/css/workflow-theme.css?v=1">
 </head>
 <body>
     <div class="container">

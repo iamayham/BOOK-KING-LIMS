@@ -176,61 +176,119 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['signup'])) {
     }
 }
 ?>
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <?php $SITE_ICON_BASE = ''; require __DIR__ . '/includes/site_head_icons.php'; require __DIR__ . '/includes/dashboard_icons.php'; ?>
-    <title>Member sign in · Bookking</title>
-    <link rel="stylesheet" href="assets/css/dashboard-workspace.css?v=1">
+    <?php $SITE_ICON_BASE = ''; require __DIR__ . '/includes/site_head_icons.php'; ?>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/index.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
-<body class="desk-body bk-auth">
-<main class="bk-auth-frame">
-    <a href="index.php" class="desk-brand"><?= bk_dashboard_icon('mark') ?><span>Bookking</span></a>
-    <div class="bk-auth-main">
-        <section class="bk-auth-form" aria-labelledby="auth-title">
-            <p class="desk-eyebrow">Member access</p>
-            <h1 id="auth-title">Sign in to your library</h1>
-            <p>Browse books and keep track of your loans.</p>
-            <?php if (isset($_SESSION['success'])): ?>
-                <p class="bk-auth-message" role="status"><?= htmlspecialchars($_SESSION['success'], ENT_QUOTES, 'UTF-8') ?></p>
-                <?php unset($_SESSION['success']); ?>
-            <?php endif; ?>
-            <?php if (!empty($_SESSION['error']) || !empty($message)): ?>
-                <p class="bk-auth-message bk-auth-error" role="alert"><?= htmlspecialchars($_SESSION['error'] ?? $message, ENT_QUOTES, 'UTF-8') ?></p>
-                <?php unset($_SESSION['error']); ?>
-            <?php endif; ?>
-            <form method="post" action="index.php">
-                <label for="username">Username</label>
-                <input type="text" name="username" id="username" autocomplete="username" required>
-                <label for="password">Password</label>
-                <div class="bk-auth-password">
-                    <input type="password" name="password" id="password" autocomplete="current-password" required>
-                    <button id="password-visibility" type="button" aria-controls="password" aria-pressed="false">Show</button>
+
+<body>
+    <div class="container">
+        <?php if (isset($_SESSION['success'])): ?>
+            <div id="success-popup" class="success-popup">
+                <div class="popup-content">
+                    <p><?= htmlspecialchars($_SESSION['success']) ?></p>
+                    <span class="popup-close">&times;</span>
                 </div>
-                <a class="bk-auth-reset" href="user/forgot-password.php">Forgot password?</a>
-                <button class="desk-primary" type="submit" name="login" value="1">Sign in</button>
+            </div>
+            <?php unset($_SESSION['success']); ?>
+        <?php endif; ?>
+
+        <?php if (isset($_SESSION['error'])): ?>
+            <div class="error-message">
+                <?= htmlspecialchars($_SESSION['error']) ?>
+            </div>
+            <?php unset($_SESSION['error']); ?>
+        <?php endif; ?>
+
+        <script>
+            // Auto-dismiss after 5 seconds
+            const successPopup = document.getElementById('success-popup');
+            if (successPopup) {
+                setTimeout(() => {
+                    successPopup.style.animation = 'fadeInDown 0.4s ease-out reverse';
+                    setTimeout(() => successPopup.remove(), 400);
+                }, 5000);
+                
+                // Manual close
+                successPopup.querySelector('.popup-close').addEventListener('click', () => {
+                    successPopup.style.animation = 'fadeInDown 0.4s ease-out reverse';
+                    setTimeout(() => successPopup.remove(), 400);
+                });
+            }
+        </script>
+
+        <!-- Left Section (Login Form) -->
+        <div class="left-section">
+            <h1 class="welcome-text">Welcome Back !!</h1>
+            <p class="login-subtitle">Please enter your credentials to log in</p>
+
+            <form method="POST" action="index.php" id="login-form" autocomplete="off">
+                <div class="input-container">
+                    <input type="text" name="username" class="input-field" placeholder="Username" required autocomplete="off">
+                </div>
+
+                <div class="input-container">
+                    <div class="password-container">
+                        <input type="password" name="password" id="password" class="input-field" placeholder="Password" required autocomplete="off">
+                        <span class="password-toggle">
+                            <i class="fas fa-eye-slash"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <a class="forgot-password" href="./user/forgot-password.php">Forgot password?</a>
+                
+                <button type="submit" name="login" class="signin-btn" value="1">
+                    <span class="signin-btn-text">SIGN IN</span>
+                </button>
             </form>
-            <p class="bk-auth-switch">New to Bookking? <a href="user/signup.php">Create an account</a></p>
-            <a class="bk-auth-switch" href="admin/admin-login.php">Staff sign in</a>
-        </section>
-        <aside class="bk-auth-aside" aria-label="About Bookking">
-            <div class="bk-auth-art" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-            <p>CATALOG · LOANS · RETURNS</p>
-            <p>Everything for the library, in one place.</p>
-        </aside>
+        </div>
+
+        <!-- Right Section -->
+        <div class="right-section">
+            <img src="images/logo.png" alt="Book King Logo">
+            <p class="signup-text">New to our platform? Sign Up now.</p>
+            <button onclick="window.location.href='./user/signup.php'" class="signup-btn">
+                <span class="signup-btn-text">SIGN UP</span>
+            </button>
+        </div>
     </div>
-</main>
-<script>
-const passwordVisibility = document.getElementById('password-visibility');
-passwordVisibility.addEventListener('click', () => {
-    const field = document.getElementById('password');
-    const shown = field.type === 'password';
-    field.type = shown ? 'text' : 'password';
-    passwordVisibility.setAttribute('aria-pressed', String(shown));
-    passwordVisibility.textContent = shown ? 'Hide' : 'Show';
-});
-</script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Password visibility toggle
+        const togglePassword = document.querySelector('.password-toggle');
+        const password = document.getElementById('password');
+        const icon = togglePassword.querySelector('i');
+
+        togglePassword.addEventListener('click', function() {
+            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+            password.setAttribute('type', type);
+            
+            // Toggle icon class
+            icon.classList.toggle('fa-eye');
+            icon.classList.toggle('fa-eye-slash');
+        });
+        
+        // Add form submission handler
+        const loginForm = document.getElementById('login-form');
+        if (loginForm) {
+            loginForm.addEventListener('submit', function(event) {
+                // Don't prevent default - we want normal form submission
+                console.log('Form submitted');
+            });
+        }
+    });
+    </script>
 </body>
+
 </html>
