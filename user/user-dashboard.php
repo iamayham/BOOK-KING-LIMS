@@ -15,25 +15,6 @@ error_log("Dashboard accessed by user: " . $_SESSION['username']);
 // Include database connection
 $pdo = require '../database/db_connection.php';
 
-// Function to get random cover URL
-function getRandomCover($title, $author) {
-    // List of background colors (pastel colors)
-    $colors = [
-        'F8B195', 'F67280', 'C06C84', '6C5B7B', '355C7D', // warm to cool
-        'A8E6CF', 'DCEDC1', 'FFD3B6', 'FFAAA5', 'FF8B94', // nature
-        'B5EAD7', 'C7CEEA', 'E2F0CB', 'FFDAC1', 'FFB7B2', // soft
-        'E7D3EA', 'DCD3FF', 'B5D8EB', 'BBE1FA', 'D6E5FA'  // pastel
-    ];
-    
-    // Get random color
-    $bgColor = $colors[array_rand($colors)];
-    
-    // Format title and author for URL
-    $text = urlencode($title . "\nby " . $author);
-    
-    return "https://placehold.co/400x600/${bgColor}/333333/png?text=${text}";
-}
-
 // Get the logged-in user's full name with null coalescing operator
 $firstName = $_SESSION['first_name'] ?? 'User';
 $lastName = $_SESSION['last_name'] ?? '';
@@ -85,6 +66,7 @@ try {
     <link rel="stylesheet" href="../assets/css/user-dashboard-2.css?v=<?php echo time();?>">
     <link rel="stylesheet" href="../assets/css/settings-modal.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="../assets/css/user-shell-mobile.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="../assets/css/library-dashboard-polish.css?v=2">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <script>
         function updateTime() {
@@ -115,7 +97,7 @@ try {
     </script>
 </head>
 
-<body class="user-app dashboard-page">
+<body class="user-app dashboard-page bk-member-dashboard">
 <?php require_once __DIR__ . '/includes/user_shell_nav.php'; ?>
 
     <div class="main-content">
@@ -137,79 +119,52 @@ try {
                     <div class="user-role">User</div>
                 </div>
             </div>
-            <div class="dashboard-quote-wrapper quote-container">
-                <div id="quoteCarousel" class="quotes-carousel">
-                    <div class="quote-slide fade active dashboard-quote-slide">
-                        <div class="quote-text quote-text-compact">"A book is a gateway to other worlds, a key to unlock imagination's door."</div>
-                        <div class="quote-author quote-author-compact">~ Neil Gaiman</div>
-                    </div>
-                    <div class="quote-slide fade dashboard-quote-slide">
-                        <div class="quote-text quote-text-compact">"The more that you read, the more things you will know. The more that you learn, the more places you'll go."</div>
-                        <div class="quote-author quote-author-compact">~ Dr. Seuss</div>
-                    </div>
-                </div>
-            </div>
             <div class="time" aria-live="polite">
                 <div id="current-time" class="current-time"></div>
                 <div id="current-date" class="current-date"></div>
             </div>
-            <div class="settings-icon">
-                <img src="../images/Vector.png" alt="Settings" style="cursor: pointer;" onclick="openSettingsModal()">
-            </div>
+            <button type="button" class="settings-icon" aria-label="Account settings" onclick="openSettingsModal()">
+                <img src="../images/Vector.png" alt="">
+            </button>
         </header>
 
+        <section class="member-start" aria-labelledby="member-home-title">
+            <div>
+                <p class="member-kicker">BOOK KING LIBRARY</p>
+                <h1 id="member-home-title">Your library</h1>
+                <p>Find a book or see when your current loans are due.</p>
+            </div>
+            <form class="member-search" method="get" action="user-borrow-books.php" role="search">
+                <label for="member-search-input">Search the catalog</label>
+                <div class="member-search-row">
+                    <input type="search" id="member-search-input" name="q" placeholder="Title, author, or category">
+                    <button type="submit">Search</button>
+                </div>
+            </form>
+        </section>
+
         <div class="dashboard-grid">
-            <a href="user-return-books.php?tab=borrowed" class="card-link">
-                <div class="card">
-                    <div class="card-icon">
-                        <img src="../images/book-square 2.png" alt="Borrowed Books">
-                    </div>
-                    <div class="card-content">
-                        <h3>Your Borrowed Books</h3>
-                        <p>Track and manage your currently borrowed books. Stay updated on due dates and book status.</p>
-                        <div class="card-stats">
-                            <span class="stat-number"><?php echo $totalBorrows - $totalReturns; ?></span>
-                            <span class="stat-label">Currently Borrowed</span>
+            <?php foreach ([
+                ['Browse books', 'Find titles in the catalog.', $totalBooks, 'titles', 'user-borrow-books.php', 'browse.png'],
+                ['Current loans', 'Check due dates and return a book.', (int) $totalBorrows - (int) $totalReturns, 'on loan', 'user-return-books.php?tab=borrowed', 'book-square 2.png'],
+                ['Return history', 'See the books you’ve returned.', $totalReturns, 'returned', 'user-return-books.php?tab=returned', 'redo 1.png'],
+            ] as [$title, $description, $count, $label, $href, $icon]): ?>
+                <a href="<?= htmlspecialchars($href) ?>" class="card-link">
+                    <div class="card">
+                        <img src="../images/<?= htmlspecialchars($icon) ?>" alt="" class="member-card-icon">
+                        <div class="card-content">
+                            <h2><?= htmlspecialchars($title) ?></h2>
+                            <p><?= htmlspecialchars($description) ?></p>
+                            <span class="member-card-count"><?= number_format(max(0, (int) $count)) ?> <?= htmlspecialchars($label) ?></span>
                         </div>
+                        <span class="member-card-arrow" aria-hidden="true">›</span>
                     </div>
-                </div>
-            </a>
-
-            <a href="user-return-books.php?tab=returned" class="card-link">
-                <div class="card">
-                    <div class="card-icon">
-                        <img src="../images/redo 1.png" alt="Returned Books">
-                    </div>
-                    <div class="card-content">
-                        <h3>Your Return History</h3>
-                        <p>View your complete book return history and past borrowing activities.</p>
-                        <div class="card-stats">
-                            <span class="stat-number"><?php echo $totalReturns; ?></span>
-                            <span class="stat-label">Books Returned</span>
-                        </div>
-                    </div>
-                </div>
-            </a>
-
-            <a href="user-borrow-books.php" class="card-link">
-                <div class="card">
-                    <div class="card-icon">
-                        <img src="../images/browse.png" alt="Browse Books">
-                    </div>
-                    <div class="card-content">
-                        <h3>Browse Available Books</h3>
-                        <p>Discover and borrow from our extensive collection of books and resources.</p>
-                        <div class="card-stats">
-                            <span class="stat-number"><?php echo $totalBooks; ?></span>
-                            <span class="stat-label">Total Books</span>
-                        </div>
-                    </div>
-                </div>
-            </a>
+                </a>
+            <?php endforeach; ?>
         </div>
 
         <section class="dashboard-recommendations popular-books-panel">
-            <h3 class="dashboard-recommendations-title">Books You Might Like</h3>
+            <div class="member-recommendation-heading"><h2 class="dashboard-recommendations-title">Books you might like</h2><a href="user-borrow-books.php">View catalog <span aria-hidden="true">›</span></a></div>
             <div class="popular-books-grid" id="popular-books-container">
                 <?php
                 try {
@@ -333,120 +288,36 @@ try {
                         }
                     }
 
-                    foreach ($recommendedBooks as $book) {
-                        // Use the book's cover image if available, otherwise generate one
-                        $coverImage = !empty($book['cover_image_url']) ? 
-                            htmlspecialchars($book['cover_image_url']) : 
-                            getRandomCover($book['title'], $book['author']);
+                    // Show borrowable results first while retaining the original recommendation ranking within each group.
+                    usort($recommendedBooks, static fn ($a, $b) =>
+                        ($b['availability'] === 'Available') <=> ($a['availability'] === 'Available'));
+                    foreach ($recommendedBooks as $index => $book) {
+                        if ($index === 6) {
+                            echo '</div><details class="member-more-books"><summary>More recommendations</summary><div class="popular-books-grid">';
+                        }
+                        $title = htmlspecialchars($book['title'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+                        $author = htmlspecialchars($book['author'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+                        $bookId = (int) $book['book_id'];
+                        $available = $book['availability'] === 'Available';
+                        $status = $available ? 'Available' : 'On loan';
+                        $cover = !empty($book['cover_image_url'])
+                            ? '<img class="member-cover" src="' . htmlspecialchars($book['cover_image_url'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '" alt="" loading="lazy">'
+                            : '<span aria-hidden="true" class="member-cover member-cover-fallback member-cover-' . ($bookId % 4) . '"><span>' . $title . '</span><small>' . $author . '</small></span>';
 
-                        echo '
-                        <div style="transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.transform=\'translateY(-5px)\'" onmouseout="this.style.transform=\'translateY(0)\'">
-                            <a href="book-details.php?id=' . htmlspecialchars($book['book_id']) . '" style="text-decoration:none;">
-                            <div style="position: relative; width: 100%; padding-bottom: 142%; margin-bottom: 6px;">
-                                    <img src="' . $coverImage . '" 
-                                         alt="' . htmlspecialchars($book['title']) . '"
-                                         style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 15px rgba(176, 113, 84, 0.1);">
-                            </div>
-                            <div style="padding: 0 2px;">
-                                <div style="font-size:11px; font-weight:600; color:#B07154; margin-bottom:2px; line-height:1.3; height:28px; overflow:hidden;">
-                                        ' . htmlspecialchars(strlen($book['title']) > 40 ? substr($book['title'], 0, 40) . '...' : $book['title']) . '
-                                </div>
-                                <div style="font-size:10px; color:#666; line-height:1.2; height:12px; overflow:hidden;">
-                                        ' . htmlspecialchars($book['author']) . '
-                                    </div>
-                                    <div style="font-size:10px; color:' . ($book['availability'] === 'Available' ? '#4CAF50' : '#FF5722') . '; margin-top:4px;">
-                                        ' . htmlspecialchars($book['availability']) . '
-                                    </div>
-                                </div>
-                            </a>
-                        </div>';
+                        echo '<a class="member-book" href="book-details.php?id=' . $bookId . '">' .
+                            $cover . '<strong>' . $title . '</strong><span class="member-author">' . $author .
+                            '</span><span class="member-status' . ($available ? ' is-available' : '') . '">' . $status . '</span></a>';
+                    }
+                    if (count($recommendedBooks) <= 6) {
+                        if (!$recommendedBooks) echo '<p>No titles have been added yet.</p>';
                     }
                 } catch (PDOException $e) {
-                    echo '<div style="grid-column:1/-1; padding:20px; color:#B07154; font-size:14px;">Unable to load recommendations at the moment. Please try again later.</div>';
+                    echo '<p>Recommendations are temporarily unavailable.</p>';
                 }
                 ?>
             </div>
+            <?php if (count($recommendedBooks ?? []) > 6): ?></details><?php endif; ?>
         </section>
-
-        <style>
-            .card-stats {
-                margin-top: 12px;
-                padding-top: 10px;
-                border-top: 1px solid rgba(176, 113, 84, 0.1);
-                text-align: center;
-            }
-            .stat-number {
-                display: block;
-                font-size: 20px;
-                font-weight: 700;
-                color: #B07154;
-                margin-bottom: 2px;
-            }
-            .stat-label {
-                font-size: 12px;
-                color: #666;
-            }
-            .dashboard-grid {
-                display: grid;
-                grid-template-columns: repeat(3, 1fr);
-                gap: 20px;
-                padding: 20px;
-                max-width: 98%;
-                margin: 0 auto;
-            }
-            .card {
-                background: #FFFFFF;
-                border-radius: 12px;
-                padding: 15px;
-                box-shadow: 0 4px 15px rgba(176, 113, 84, 0.1);
-                transition: all 0.3s ease;
-                height: 100%;
-                max-height: 220px;
-            }
-            .card-icon {
-                width: 40px;
-                height: 40px;
-                margin-bottom: 12px;
-            }
-            .card-icon img {
-                width: 100%;
-                height: 100%;
-                object-fit: contain;
-            }
-            .card-content h3 {
-                color: #B07154;
-                font-size: 15px;
-                font-weight: 600;
-                margin-bottom: 8px;
-                line-height: 1.3;
-            }
-            .card-content p {
-                color: #666;
-                font-size: 12px;
-                line-height: 1.4;
-                margin-bottom: 5px;
-                display: -webkit-box;
-                display: box;
-                -webkit-line-clamp: 2;
-                line-clamp: 2;
-                -webkit-box-orient: vertical;
-                overflow: hidden;
-                height: 34px;
-            }
-            @media screen and (max-width: 1024px) {
-                .dashboard-grid {
-                    grid-template-columns: repeat(2, 1fr);
-                }
-            }
-            @media screen and (max-width: 768px) {
-                .dashboard-grid {
-                    grid-template-columns: 1fr;
-                }
-                .card {
-                    max-height: 200px;
-                }
-            }
-        </style>
 
         <script>
             function handleLogout() {

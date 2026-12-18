@@ -1,6 +1,10 @@
 # 📚 Library Information Management System
 
-A comprehensive Library Information Management System designed to streamline library operations for both users and administrators.
+Book King is a library information management system for browsing books, tracking loans, and managing catalog and branch operations.
+
+![Book King member dashboard on desktop](docs/images/bookking-desktop.webp)
+
+*Desktop screenshot of the running member dashboard with fictional sample records.*
 
 ## 🚀 Features
 
@@ -29,7 +33,11 @@ A comprehensive Library Information Management System designed to streamline lib
 1. Clone the repository:
 
    ```bash
-   https://github.com/ayhamahmed/BOOK-KING-LIMS.git
+   git clone https://github.com/iamayham/BOOK-KING-LIMS.git
+   ```
+
+2. Configure a local MySQL or MariaDB database using [the environment variable examples](.env.example). Review the contents of `SQL/lims.sql` before importing into a clean test database; do not seed a production database with historical sample accounts.
+3. Run `php -S 127.0.0.1:8000` from the checkout and open the local address. Configure mail before testing email verification or password reset.
 
 ## 📝 License
 This project is licensed under the MIT License.

@@ -26,7 +26,7 @@ function getRandomCover($title, $author) {
     // Format title and author for URL
     $text = urlencode($title . "\nby " . $author);
     
-    return "https://placehold.co/400x600/${bgColor}/333333/png?text=${text}";
+    return "https://placehold.co/400x600/{$bgColor}/333333/png?text={$text}";
 }
 
 // Fetch books data from the database
@@ -108,7 +108,7 @@ $userFullName = $_SESSION['first_name'] . ' ' . $_SESSION['last_name'];
             <div class="controls-header">
                 <h1 class="page-title">Library Lane Books</h1>
                 <div class="search-box">
-                    <input type="text" class="search-input" id="searchInput" placeholder="Search books...">
+                    <input type="search" class="search-input" id="searchInput" aria-label="Search books" placeholder="Search books..." value="<?= htmlspecialchars(is_string($_GET['q'] ?? null) ? $_GET['q'] : '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
                 </div>
             </div>
 
@@ -307,7 +307,7 @@ $userFullName = $_SESSION['first_name'] . ' ' . $_SESSION['last_name'];
             const tableRows = document.querySelectorAll('.books-table tbody tr');
 
             tableRows.forEach(row => {
-                const title = row.querySelector('.book-title').textContent.toLowerCase();
+                const title = row.querySelector('.book-title')?.textContent.toLowerCase() ?? '';
                 const author = row.cells[2].textContent.toLowerCase();
                 const type = row.cells[3].textContent.toLowerCase();
                 const language = row.cells[4].textContent.toLowerCase();
@@ -355,6 +355,7 @@ $userFullName = $_SESSION['first_name'] . ' ' . $_SESSION['last_name'];
             
             // Real-time search as user types
             searchInput.addEventListener('input', searchBooks);
+            if (searchInput.value.trim() !== '') searchBooks();
         });
 
         // a function to handle the logout button

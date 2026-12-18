@@ -21,7 +21,7 @@ $isBrowse = $currentPage === 'user-borrow-books.php' || $currentPage === 'book-d
          role="button" tabindex="0" aria-label="My books"
          onkeydown="if(event.key==='Enter')window.location.href='user-return-books.php'">
         <img src="../images/Vector.svg" alt="" class="icon-image">
-        <span class="nav-label">Borrow</span>
+        <span class="nav-label">My loans</span>
     </div>
     <div class="sidebar-item book<?= $isBrowse ? ' active' : '' ?>"
          onclick="window.location.href='user-borrow-books.php'"
