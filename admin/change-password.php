@@ -10,6 +10,7 @@ if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== tru
 
 // Include database connection
 $pdo = require '../database/db_connection.php';
+require_once dirname(__DIR__) . '/helpers/admin_password.php';
 
 // Get JSON data
 $data = json_decode(file_get_contents('php://input'), true);
@@ -30,7 +31,7 @@ try {
     $stmt->execute([$adminId]);
     $admin = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if (!$admin || $admin['password'] !== $currentPassword) {
+    if (!$admin || !bk_admin_password_matches((string) $currentPassword, (string) $admin['password'])) {
         header('Content-Type: application/json');
         echo json_encode(['success' => false, 'message' => 'Current password is incorrect']);
         exit();
@@ -48,7 +49,7 @@ try {
 
     // Update password
     $stmt = $pdo->prepare('UPDATE admin SET password = ? WHERE admin_id = ?');
-    $stmt->execute([$newPassword, $adminId]);
+    $stmt->execute([bk_admin_password_for_storage($pdo, (string) $newPassword), $adminId]);
 
     header('Content-Type: application/json');
     echo json_encode(['success' => true, 'message' => 'Password updated successfully']);

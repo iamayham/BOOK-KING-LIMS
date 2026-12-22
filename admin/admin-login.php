@@ -2,9 +2,10 @@
 // Start the session
 session_start();
 
-// Enable error reporting
+// Log errors, don't show them to visitors
 error_reporting(E_ALL);
-ini_set('display_errors', 1);
+ini_set('display_errors', 0);
+require_once dirname(__DIR__) . '/helpers/admin_password.php';
 
 // Handle logout
 if (isset($_GET['logout'])) {
@@ -91,9 +92,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             
             // Change the query to check the admin table
-            $stmt = $pdo->prepare('SELECT * FROM admin WHERE username = ? AND password = ? AND Status = ?');
-            $stmt->execute([$username, $password, 'active']);
+            $stmt = $pdo->prepare('SELECT * FROM admin WHERE username = ? AND Status = ?');
+            $stmt->execute([$username, 'active']);
             $admin = $stmt->fetch();
+            if ($admin && !bk_admin_password_matches($password, (string) $admin['password'])) {
+                $admin = false;
+            }
+            if ($admin && !bk_admin_password_is_hash((string) $admin['password'])
+                && bk_admin_password_column_fits_hash($pdo)) {
+                // Upgrade an older plain password to a hash now that it is confirmed.
+                $rehash = $pdo->prepare('UPDATE admin SET password = ? WHERE admin_id = ?');
+                $rehash->execute([password_hash($password, PASSWORD_DEFAULT), $admin['admin_id']]);
+            }
 
             if ($admin) {
                 // Debug successful login
@@ -133,8 +143,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['admin_id'] = $admin['admin_id'];
                 $_SESSION['admin_status'] = $admin['Status'];
 
-                // Debug session data
-                error_log("Session data after login: " . print_r($_SESSION, true));
 
                 // Redirect to the admin dashboard
                 header('Location: admin-dashboard.php');

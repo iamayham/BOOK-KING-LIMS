@@ -21,9 +21,8 @@ try {
         exit;
     }
 
-    // Check both plain text (legacy) and hashed (new) passwords
-    $verified = ($currentPassword === $user['password']) || 
-                password_verify($currentPassword, $user['password']);
+    // User passwords are stored as hashes (sign-in only accepts hashes too).
+    $verified = password_verify((string) $currentPassword, (string) $user['password']);
 
     if ($verified) {
         $_SESSION['password_verified'] = true;

@@ -4,10 +4,9 @@ session_start();
 
 // Enable error reporting
 error_reporting(E_ALL);
-ini_set('display_errors', 1);
+ini_set('display_errors', 0);
 
 // Debug session information
-error_log("Session data: " . print_r($_SESSION, true));
 
 // Check if admin is logged in
 if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
@@ -17,6 +16,8 @@ if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== tru
 }
 
 // Include the database connection
+require_once dirname(__DIR__) . '/helpers/admin_password.php';
+
 try {
     $pdo = require '../database/db_connection.php';
 } catch (Exception $e) {
@@ -40,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ");
                     $stmt->execute([
                         $_POST['username'],
-                        $_POST['password'],  // Store password directly without hashing
+                        bk_admin_password_for_storage($pdo, (string) $_POST['password']),
                         $_POST['firstname'],
                         $_POST['lastname'],
                         $_POST['email'],
@@ -62,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // Edit existing admin
                 try {
                     if (!empty($_POST['password'])) {
-                        // If password is provided, update with plain password (no hashing)
+                        // If a password is provided, store it as a hash
                         $stmt = $pdo->prepare("
                             UPDATE admin 
                             SET username = ?, 
@@ -75,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         ");
                         $params = [
                             $_POST['username'],
-                            $_POST['password'],  // Store password directly without hashing
+                            bk_admin_password_for_storage($pdo, (string) $_POST['password']),
                             $_POST['firstname'],
                             $_POST['lastname'],
                             $_POST['email'],

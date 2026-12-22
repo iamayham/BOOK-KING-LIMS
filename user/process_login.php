@@ -5,15 +5,12 @@ $pdo = require '../database/db_connection.php';
 
 // Debug: Log the start of the process
 error_log("Login process started");
-error_log("POST data: " . print_r($_POST, true));
 
 // Simple login check
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = $_POST['username'] ?? '';
     $password = $_POST['password'] ?? '';
 
-    error_log("Username: " . $username);
-    error_log("Password received: " . $password);
 
     // Simple query to check user
     $stmt = $pdo->prepare("SELECT * FROM users WHERE username = ?");
@@ -22,7 +19,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Verify password with password_verify()
     if ($user && password_verify($password, $user['password'])) {
-        error_log("User found: " . print_r($user, true));
 
         // Set session variables
         $_SESSION['user_id'] = $user['user_id'];
@@ -32,7 +28,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['profile_picture'] = $user['profile_picture'];
         $_SESSION['verified'] = true;
 
-        error_log("Session data set: " . print_r($_SESSION, true));
 
         // Clear any output buffering
         if (ob_get_length()) ob_end_clean();

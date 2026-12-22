@@ -15,7 +15,6 @@ unset($_SESSION['error']);
 // Debug login submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     error_log('POST request received on ./index.php');
-    error_log('POST data: ' . print_r($_POST, true));
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
